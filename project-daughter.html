@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【8人家族の願い】娘が専門学校へ通うための授業料を支援してほしい | HopeSeed</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f9fafb; font-family: sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab-btn.active { border-bottom: 3px solid #2563eb; color: #2563eb; font-weight: bold; }
+        .family-photo-placeholder { background: #e5e7eb; display: flex; items-center; justify-center; font-weight: bold; color: #9ca3af; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <nav class="bg-white border-b border-gray-200">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center">
+            <a href="index.html" class="text-xl font-black text-blue-600 tracking-tighter">HopeSeed</a>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto py-8 px-4">
+        <!-- タイトルセクション -->
+        <header class="mb-8">
+            <div class="flex gap-2 mb-2">
+                <span class="text-[10px] font-bold bg-orange-100 text-orange-600 px-2 py-0.5 rounded">チャレンジ</span>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-bold leading-tight">【8人家族の願い】娘が専門学校へ通うための授業料を支援してほしい</h1>
+        </header>
+
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- 左側：メインコンテンツ -->
+            <div class="flex-1">
+                <div class="w-full aspect-video family-photo-placeholder mb-6 rounded-lg overflow-hidden border border-gray-200">
+                    <!-- ARGのヒント：画像が読み込めない風を装う -->
+                    <div class="text-center p-10">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mx-auto mb-4 opacity-20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                        <p class="text-sm opacity-50 italic">[ 家族写真：サーバーエラーにより表示できません ]</p>
+                    </div>
+                </div>
+
+                <!-- タブメニュー -->
+                <div class="flex border-b border-gray-200 mb-6 text-sm font-medium">
+                    <button onclick="openTab(event, 'overview')" class="tab-btn px-6 py-3 active">プロジェクト概要</button>
+                    <button onclick="openTab(event, 'returns')" class="tab-btn px-6 py-3">リターン</button>
+                    <button onclick="openTab(event, 'updates')" class="tab-btn px-6 py-3">活動報告 <span class="bg-red-500 text-white text-[10px] px-1.5 rounded-full ml-1">2</span></button>
+                    <button onclick="openTab(event, 'comments')" class="tab-btn px-6 py-3">コメント欄</button>
+                </div>
+
+                <!-- タブ内容：概要 -->
+                <div id="overview" class="tab-content active leading-relaxed space-y-4 text-gray-700">
+                    <p>はじめまして。私は都内で8人家族の家長をしております。現在、長女の「美咲（みさき）」が、幼い頃からの夢であったデザイン系の専門学校（東京総合芸術アカデミー）への進学を控えております。</p>
+                    <p>しかし、恥ずかしながら私の収入だけでは家族8人を養うのが精一杯で、入学金と初年度の授業料の工面が間に合っておりません。娘の夢を、親の不甲斐なさで諦めさせたくないのです。</p>
+                    <p>美咲は毎日、夜遅くまで部屋でデザインの練習をしております。家族全員、美咲が新しい世界へ羽ばたくのを心から応援しています。どうか、皆様のお力添えをいただけないでしょうか。</p>
+                </div>
+
+                <!-- タブ内容：リターン -->
+                <div id="returns" class="tab-content space-y-4">
+                    <h4 class="font-bold border-b pb-2">支援コース一覧</h4>
+                    <div class="p-4 border rounded-lg bg-white">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="font-bold text-blue-600">500pt 支援コース</span>
+                            <span class="text-xs bg-gray-100 px-2 py-0.5 rounded">在庫：無制限</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-4">・心を込めたお礼のメッセージ<br>・美咲の制作したオリジナル壁紙データ<br>・家族の集合写真（デジタルデータ）</p>
+                        <button onclick="claimReturn()" class="w-full py-2 bg-blue-600 text-white font-bold rounded hover:bg-blue-700">このコースで支援する</button>
+                    </div>
+                </div>
+
+                <!-- タブ内容：活動報告 -->
+                <div id="updates" class="tab-content space-y-6">
+                    <div class="border-l-4 border-blue-600 pl-4">
+                        <span class="text-xs text-gray-400">2026/03/15</span>
+                        <h4 class="font-bold text-lg">美咲の新しい部屋が完成しました</h4>
+                        <p class="text-sm text-gray-600 mt-2">皆様の温かいご支援のおかげで、娘が勉強に集中できる環境が整いつつあります。今日は新しい机と椅子を入れました。美咲も「これでやっと私の時間が始まる」と喜んでいます。家族全員で見守っています。</p>
+                    </div>
+                    <div class="border-l-4 border-gray-300 pl-4 opacity-50">
+                        <span class="text-xs text-gray-400">2026/03/10</span>
+                        <h4 class="font-bold text-lg text-gray-400">プロジェクトを開始しました</h4>
+                    </div>
+                </div>
+
+                <!-- タブ内容：コメント欄 -->
+                <div id="comments" class="tab-content space-y-4">
+                    <div class="p-4 bg-gray-50 rounded-lg">
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-bold text-blue-500">K.佐藤 さん</span>
+                            <span class="text-gray-400">2026/03/16</span>
+                        </div>
+                        <p class="text-sm">美咲さんの夢、応援しています！8人家族なんて大変でしょうが、頑張ってください。</p>
+                    </div>
+                    <div class="p-4 bg-gray-50 rounded-lg">
+                        <div class="flex justify-between text-xs mb-1 text-red-400">
+                            <span class="font-bold italic underline">anonym_xx さん</span>
+                            <span class="text-gray-400">2026/03/15</span>
+                        </div>
+                        <p class="text-sm font-medium">あの、学校の名前で検索したんですけど...そんな学校、見当たりませんでした。あと、写真に映ってるの、お父さんだけですよね？</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 右側：支援ステータス -->
+            <div class="w-full md:w-80 space-y-6">
+                <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                    <div class="mb-4">
+                        <span class="text-3xl font-black text-blue-600">15,000</span> <span class="text-sm font-bold">pt</span>
+                        <p class="text-[10px] text-gray-400 mt-1">目標額：1,200,000pt</p>
+                    </div>
+                    <div class="mb-4">
+                        <span class="text-2xl font-bold">88</span> <span class="text-sm font-medium text-gray-500">人</span>
+                        <p class="text-[10px] text-gray-400 mt-1">支援者数</p>
+                    </div>
+                    <div class="mb-6">
+                        <span class="text-2xl font-bold text-orange-500">24</span> <span class="text-sm font-medium text-gray-500">日</span>
+                        <p class="text-[10px] text-gray-400 mt-1">残り日数</p>
+                    </div>
+                    <div class="progress-bar mb-6"><div class="progress-fill" style="width: 1%;"></div></div>
+                    <p class="text-xs text-center text-blue-600 font-bold bg-blue-50 py-2 rounded">現在の支援総額：1%</p>
+                </div>
+
+                <div class="bg-orange-50 p-4 rounded-lg border border-orange-100">
+                    <p class="text-xs text-orange-800 leading-relaxed font-medium italic">
+                        「娘の夢は、私の命です。8人でひとつなのです。皆様、どうか見捨てないでください。」
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function claimReturn() {
+            let pts = parseInt(localStorage.getItem('hope-points')) || 0;
+            if(pts < 500) {
+                alert("ポイントが不足しています。広告を視聴してポイントを貯めてください。");
+            } else {
+                if(confirm("500ptを使用して支援し、リターン（家族写真）を受け取りますか？")) {
+                    pts -= 500;
+                    localStorage.setItem('hope-points', pts);
+                    alert("支援完了。リターンページへ移動します。");
+                    window.location.href = "archive.html"; // とりあえず不気味な裏ページへ
+                }
+            }
+        }
+    </script>
+</body>
+</html>

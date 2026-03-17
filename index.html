@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HopeSeed | 想いをつなぐクラウドファンディング</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f9fafb; font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif; }
+        .project-card { background: white; border-radius: 8px; overflow: hidden; border: 1px solid #e5e7eb; transition: all 0.2s; }
+        .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 20px -5px rgba(0,0,0,0.1); }
+        .progress-bar { height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; margin: 10px 0; }
+        .progress-fill { height: 100%; background: #2563eb; transition: width 0.5s; }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- ナビゲーション -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-black text-blue-600 tracking-tighter">HopeSeed</a>
+            <div class="flex items-center gap-6">
+                <div class="hidden md:flex gap-6 text-sm font-medium text-gray-500">
+                    <a href="#" class="hover:text-blue-600">プロジェクトを探す</a>
+                    <a href="#" class="hover:text-blue-600">はじめる</a>
+                </div>
+                <div class="bg-blue-50 px-4 py-1.5 rounded-full border border-blue-100 flex items-center gap-2">
+                    <span class="text-xs font-bold text-blue-400">保有PT</span>
+                    <span id="global-points" class="font-bold text-blue-700">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto py-10 px-4">
+        <div class="mb-10">
+            <h2 class="text-xl font-bold border-l-4 border-blue-600 pl-4 mb-6">注目のプロジェクト</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- プロジェクト1 -->
+                <div class="project-card">
+                    <div class="h-44 bg-blue-100 flex items-center justify-center text-blue-200 font-bold italic">COMMUNITY</div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-bold bg-blue-100 text-blue-600 px-2 py-0.5 rounded">地域活性</span>
+                        <h3 class="font-bold text-base my-2 leading-snug">廃校を「eスポーツの聖地」へ。村の若者に新しい居場所を。</h3>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 82%;"></div></div>
+                        <div class="flex justify-between items-end mb-4">
+                            <div><span class="text-xs text-gray-400">現在</span><br><span class="font-bold">4,100,000円</span></div>
+                            <div class="text-right"><span class="text-xs text-gray-400">支援者</span><br><span class="font-bold">1,204人</span></div>
+                        </div>
+                        <button class="w-full py-2 bg-gray-100 text-gray-400 text-sm font-bold rounded cursor-not-allowed">募集終了</button>
+                    </div>
+                </div>
+
+                <!-- プロジェクト2 -->
+                <div class="project-card">
+                    <div class="h-44 bg-green-100 flex items-center justify-center text-green-200 font-bold italic">TECHNOLOGY</div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-bold bg-green-100 text-green-600 px-2 py-0.5 rounded">テクノロジー</span>
+                        <h3 class="font-bold text-base my-2 leading-snug">「共鳴」による新しい意思疎通。デバイス開発プロジェクト。</h3>
+                        <div class="progress-bar"><div class="progress-fill" style="width: 45%;"></div></div>
+                        <div class="flex justify-between items-end mb-4">
+                            <div><span class="text-xs text-gray-400">現在</span><br><span class="font-bold">2,250,000円</span></div>
+                            <div class="text-right"><span class="text-xs text-gray-400">支援者</span><br><span class="font-bold">312人</span></div>
+                        </div>
+                        <button class="w-full py-2 bg-blue-600 text-white text-sm font-bold rounded hover:bg-blue-700">プロジェクトを見る</button>
+                    </div>
+                </div>
+
+                <!-- プロジェクト3：娘の夢 -->
+                <div class="project-card border-2 border-blue-500 shadow-lg">
+                    <div class="h-44 bg-slate-200 flex items-center justify-center text-slate-400 font-bold italic">FAMILY</div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-bold bg-orange-100 text-orange-600 px-2 py-0.5 rounded">チャレンジ</span>
+                        <h3 class="font-bold text-base my-2 leading-snug">【8人家族の願い】娘が専門学校へ通うための授業料を支援してほしい</h3>
+                        <div class="progress-bar"><div id="daughter-progress" class="progress-fill" style="width: 15%;"></div></div>
+                        <div class="flex justify-between items-end mb-4">
+                            <div><span class="text-xs text-gray-400">現在</span><br><span id="daughter-amount" class="font-bold text-blue-600">15,000pt</span></div>
+                            <div class="text-right"><span class="text-xs text-gray-400">支援者</span><br><span id="daughter-count" class="font-bold">88人</span></div>
+                        </div>
+                        <a href="project-daughter.html" class="block w-full py-2 bg-blue-600 text-white text-center text-sm font-bold rounded hover:bg-blue-700">支援する</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 広告視聴セクション -->
+        <section class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm text-center">
+            <h3 class="font-bold text-lg mb-2">スキマ時間でプロジェクトを応援</h3>
+            <p class="text-sm text-gray-500 mb-6">提携パートナーの広告を視聴すると、寄付に使える「Hopeポイント」が即時付与されます。</p>
+            <button onclick="addPoints()" id="ad-btn" class="inline-flex items-center gap-2 bg-blue-600 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-700 transition-all active:scale-95 shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" /></svg>
+                広告を視聴して 100pt 獲得
+            </button>
+            <p id="ad-msg" class="text-xs text-gray-400 mt-3 h-4"></p>
+        </section>
+    </main>
+
+    <script>
+        let points = parseInt(localStorage.getItem('hope-points')) || 0;
+        document.getElementById('global-points').innerText = points;
+
+        function addPoints() {
+            points += 100;
+            localStorage.setItem('hope-points', points);
+            document.getElementById('global-points').innerText = points;
+            document.getElementById('ad-msg').innerText = "100pt 獲得しました！";
+        }
+    </script>
+</body>
+</html>
